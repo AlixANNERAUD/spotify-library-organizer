@@ -219,8 +219,20 @@ def liked_songs(client):
 
 
 def season_name(configuration, added):
+    """Return the name of the season playlist for a song liked at the date 'added'.
+
+    Seasons are meteorological: winter is December to February, spring is March to May,
+    summer is June to August and autumn is September to November. December belongs to the
+    winter that continues in the next year.
+    """
     year, month = int(added[:4]), int(added[5:7])
-    return configuration["season_name"].format(year=year, quarter=(month - 1) // 3 + 1)
+    names = configuration["season_names"]
+    if month == 12:
+        return names["winter"].format(start_year=year, end_year=year + 1, end_year_short=f"{(year + 1) % 100:02d}")
+    if month <= 2:
+        return names["winter"].format(start_year=year - 1, end_year=year, end_year_short=f"{year % 100:02d}")
+    season = "spring" if month <= 5 else "summer" if month <= 8 else "autumn"
+    return names[season].format(year=year)
 
 
 def genre_of(artists_table, configuration, track):

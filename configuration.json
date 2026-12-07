@@ -3,7 +3,12 @@
  "liked_songs_copy": "Titres likés",
  "to_sort_playlist": "📥 À trier",
  "seasons_folder": "📅 Saisons",
- "season_name": "📅 {year} T{quarter}",
+ "season_names": {
+  "winter": "❄️ Hiver {start_year}-{end_year_short}",
+  "spring": "🌸 Printemps {year}",
+  "summer": "☀️ Été {year}",
+  "autumn": "🍂 Automne {year}"
+ },
  "genres_folder": "💿 Genres",
  "artists_folder": "🎙️ Artistes",
  "artist_playlist_name": "🎙️ {artist}",
