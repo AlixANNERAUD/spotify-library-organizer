@@ -9,7 +9,8 @@ The `sort` command does these steps for each liked song that is not yet in the l
 1. It adds the song to the liked songs copy (`liked_songs_copy`). This playlist is a copy of the liked songs. It lets you download the liked songs on a device that cannot download the real liked songs, such as an Apple Watch. It is also the memory of the script: a song in this copy is already processed.
 2. It adds the song to the playlist of its season, for example `📅 2026 T4` for October to December 2026. If this playlist does not exist, the script creates it at the top of the seasons folder (`seasons_folder`).
 3. It looks up the genre of the main artist in `artists.json`. If it finds a genre, it adds the song to the playlist of this genre. If not, it adds the song to the to-sort playlist (`to_sort_playlist`).
-4. It removes from the to-sort playlist the songs that are already in a genre playlist.
+4. For each artist of the song, it adds the song to the artist playlist (`artist_playlist_name`), if this playlist exists. The script does not create artist playlists. Create one by hand when you want to follow an artist, and the script fills it from then on.
+5. It removes from the to-sort playlist the songs that are already in a genre playlist.
 
 An artist can make songs in several genres. For each artist, `artists.json` therefore gives the number of songs in each genre. The script selects a genre only if this genre has at least 80 % of the songs of the artist (`minimum_share`). If not, the song goes to the to-sort playlist, and you select the genre.
 
@@ -60,6 +61,8 @@ The file `request.txt` contains an access token for your account. Git ignores it
 | `seasons_folder` | Name of the folder for season playlists. |
 | `season_name` | Name template for season playlists. The script replaces `{year}` and `{quarter}`. |
 | `genres_folder` | Name of the folder for genre playlists. |
+| `artists_folder` | Name of the folder for artist playlists. |
+| `artist_playlist_name` | Name template for artist playlists. The script replaces `{artist}` with the artist name. |
 | `minimum_tracks` | Minimum number of known songs of an artist to select a genre. |
 | `minimum_share` | Minimum share of the main genre of an artist, from 0 to 1. |
 | `genres` | Map from a genre key to the name of its playlist. |

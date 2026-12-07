@@ -267,7 +267,16 @@ def command_sort(library, configuration, arguments):
             target(playlist, configuration["genres_folder"])["tracks"].append(track["uri"])
         else:
             target(to_sort, "")["tracks"].append(track["uri"])
-        print(f"  {', '.join(track['artists'])} - {track['name']} -> {playlist or to_sort}")
+        # An artist playlist receives the song only if the playlist already exists.
+        # The script never creates artist playlists: you decide which artists get one.
+        artist_playlists = []
+        for artist in track["artists"]:
+            name = configuration["artist_playlist_name"].format(artist=artist)
+            if library.playlist(name):
+                target(name, configuration["artists_folder"])["tracks"].append(track["uri"])
+                artist_playlists.append(name)
+        destinations = [playlist or to_sort] + artist_playlists
+        print(f"  {', '.join(track['artists'])} - {track['name']} -> {', '.join(destinations)}")
 
     for name, entry in targets.items():
         existing = {track["uri"] for track in library.tracks(entry["uri"])} if not entry["uri"].startswith("spotify:playlist:simulation") else set()

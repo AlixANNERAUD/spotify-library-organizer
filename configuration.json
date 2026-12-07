@@ -5,6 +5,8 @@
  "seasons_folder": "📅 Saisons",
  "season_name": "📅 {year} T{quarter}",
  "genres_folder": "💿 Genres",
+ "artists_folder": "🎙️ Artistes",
+ "artist_playlist_name": "🎙️ {artist}",
  "minimum_tracks": 1,
  "minimum_share": 0.8,
  "genres": {
