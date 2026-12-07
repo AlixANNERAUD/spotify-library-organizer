@@ -238,7 +238,7 @@ def genre_of(artists_table, configuration, track):
 
 
 def command_sort(library, configuration, arguments):
-    artists_table = json.loads((DIRECTORY / "artistes.json").read_text(encoding="utf-8"))
+    artists_table = json.loads((DIRECTORY / "artists.json").read_text(encoding="utf-8"))
     copy_uri = library.playlist(configuration["liked_songs_copy"])
     if not copy_uri:
         sys.exit(f"Playlist '{configuration['liked_songs_copy']}' not found.")
@@ -302,7 +302,7 @@ def clean_to_sort(library, configuration):
 
 
 def command_learn(library, configuration, arguments):
-    """Rebuild artistes.json from the current content of the genre playlists."""
+    """Rebuild artists.json from the current content of the genre playlists."""
     table = {}
     for genre, (_, tracks) in genre_tracks(library, configuration).items():
         for track in tracks:
@@ -311,14 +311,14 @@ def command_learn(library, configuration, arguments):
     result = {artist: dict(counts.most_common()) for artist, counts in sorted(table.items(), key=lambda pair: pair[0].lower())}
     print(f"{len(result)} artists.")
     if not arguments.simulation:
-        (DIRECTORY / "artistes.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (DIRECTORY / "artists.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["trier", "apprendre"], nargs="?", default="trier",
-                        help="trier: sort the new liked songs (default). apprendre: rebuild artistes.json.")
-    parser.add_argument("--request", default=str(DIRECTORY / "requete.txt"),
+    parser.add_argument("command", choices=["sort", "learn"], nargs="?", default="sort",
+                        help="sort: sort the new liked songs (default). learn: rebuild artists.json.")
+    parser.add_argument("--request", default=str(DIRECTORY / "request.txt"),
                         help="file that contains a request copied as cURL from open.spotify.com, or '-' for standard input")
     parser.add_argument("--user", help="Spotify user name (found automatically if not given)")
     parser.add_argument("--simulation", action="store_true", help="show the changes without writing them")
@@ -329,7 +329,7 @@ def main():
     client = Client(request_text, configuration["application_version"])
     user = arguments.user or find_user(client)
     library = Library(client, user, arguments.simulation)
-    {"trier": command_sort, "apprendre": command_learn}[arguments.command](library, configuration, arguments)
+    {"sort": command_sort, "learn": command_learn}[arguments.command](library, configuration, arguments)
 
 
 if __name__ == "__main__":

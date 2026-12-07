@@ -2,14 +2,14 @@
 python = "3.13"
 uv = "latest"
 
-[tasks.trier]
-description = "Ranger les nouveaux titres likés"
-run = "uv run ranger.py trier"
+[tasks.sort]
+description = "Sort the new liked songs"
+run = "uv run organize.py sort"
 
 [tasks.simulation]
-description = "Afficher les changements sans les écrire"
-run = "uv run ranger.py trier --simulation"
+description = "Show the changes without writing them"
+run = "uv run organize.py sort --simulation"
 
-[tasks.apprendre]
-description = "Reconstruire artistes.json depuis les playlists de genre"
-run = "uv run ranger.py apprendre"
+[tasks.learn]
+description = "Rebuild artists.json from the genre playlists"
+run = "uv run organize.py learn"

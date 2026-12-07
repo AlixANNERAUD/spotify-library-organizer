@@ -1,74 +1,72 @@
-# rangement-spotify
+# spotify-library-organizer
 
-Un script qui range les titres likés Spotify dans des playlists par saison et par genre.
+A script that sorts Spotify liked songs into season playlists and genre playlists.
 
-Spotify propose 50 façons de créer une playlist et zéro façon de la ranger. Ce script comble le trou, à coups de requêtes internes.
+## How it works
 
-## Fonctionnement
+The `sort` command does these steps for each liked song that is not yet in the liked songs copy playlist:
 
-La commande `trier` fait ces opérations pour chaque titre liké qui n'est pas encore dans la playlist `Titres likés` :
+1. It adds the song to the liked songs copy (`liked_songs_copy`). This playlist is a copy of the liked songs. It lets you download the liked songs on a device that cannot download the real liked songs, such as an Apple Watch. It is also the memory of the script: a song in this copy is already processed.
+2. It adds the song to the playlist of its season, for example `📅 2026 T4` for October to December 2026. If this playlist does not exist, the script creates it at the top of the seasons folder (`seasons_folder`).
+3. It looks up the genre of the main artist in `artists.json`. If it finds a genre, it adds the song to the playlist of this genre. If not, it adds the song to the to-sort playlist (`to_sort_playlist`).
+4. It removes from the to-sort playlist the songs that are already in a genre playlist.
 
-1. Elle ajoute le titre à la playlist `Titres likés`. Cette playlist est une copie des titres likés. Elle permet de télécharger les titres likés sur une Apple Watch. Elle sert aussi de mémoire : un titre qui est dans cette copie est déjà traité.
-2. Elle ajoute le titre à la playlist de sa saison, par exemple `📅 2026 T4` pour octobre à décembre 2026. Si la playlist n'existe pas, le script la crée en tête du dossier `📅 Saisons`.
-3. Elle cherche le genre de l'artiste principal dans `artistes.json`. Si elle trouve un genre, elle ajoute le titre à la playlist de ce genre. Sinon, elle ajoute le titre à `📥 À trier`.
-4. Elle retire de `📥 À trier` les titres qui sont déjà dans une playlist de genre.
+An artist can make songs in several genres. For each artist, `artists.json` therefore gives the number of songs in each genre. The script selects a genre only if this genre has at least 80 % of the songs of the artist (`minimum_share`). If not, the song goes to the to-sort playlist, and you select the genre.
 
-Un artiste peut faire plusieurs genres. `artistes.json` donne donc, pour chaque artiste, le nombre de titres par genre. Le script choisit un genre seulement si ce genre représente au moins 80 % des titres de l'artiste (`minimum_share`). Sinon, le titre va dans `📥 À trier`, et c'est toi qui choisis.
+The `learn` command rebuilds `artists.json` from the current content of the genre playlists. After you move songs by hand into genre playlists, run `learn` so that the script uses your decisions.
 
-La commande `apprendre` reconstruit `artistes.json` à partir du contenu actuel des playlists de genre. Quand tu ranges un titre à la main, lance `apprendre` pour que le script s'en souvienne.
+## Requirements
 
-## Prérequis
-
-- Python 3.9 ou plus récent. Le script utilise seulement la bibliothèque standard.
+- Python 3.9 or later. The script uses only the standard library.
 - `curl`.
-- Optionnel : [mise](https://mise.jdx.dev) et [uv](https://docs.astral.sh/uv/). `mise install` installe Python et uv. Les tâches `mise run simulation`, `mise run trier` et `mise run apprendre` remplacent les commandes ci-dessous.
-- Les playlists de `configuration.json` doivent exister dans ta bibliothèque, sauf les playlists de saison et `📥 À trier`, que le script crée.
+- Optional: [mise](https://mise.jdx.dev) and [uv](https://docs.astral.sh/uv/). `mise install` installs Python and uv. The tasks `mise run simulation`, `mise run sort` and `mise run learn` replace the commands below.
+- The playlists in `configuration.json` must exist in your library. The season playlists and the to-sort playlist are an exception: the script creates them.
 
-## Utilisation
+## Usage
 
-1. Ouvre https://open.spotify.com et connecte-toi.
-2. Ouvre les outils de développement (F12), onglet Réseau.
-3. Ouvre une playlist. Clique avec le bouton droit sur une requête vers `api-partner.spotify.com/pathfinder`, puis choisis « Copier en tant que cURL ».
-4. Colle le texte dans le fichier `requete.txt`, à côté du script.
-5. Vérifie ce que le script va faire :
-
-   ```sh
-   python3 ranger.py trier --simulation
-   ```
-
-6. Applique les changements :
+1. Open https://open.spotify.com and log in.
+2. Open the developer tools (F12), Network tab.
+3. Open a playlist. Right-click a request to `api-partner.spotify.com/pathfinder` and select "Copy as cURL".
+4. Paste the text into the file `request.txt`, next to the script.
+5. Show what the script will do:
 
    ```sh
-   python3 ranger.py trier
+   python3 organize.py sort --simulation
    ```
 
-7. Après un rangement à la main dans les playlists de genre :
+6. Apply the changes:
 
    ```sh
-   python3 ranger.py apprendre
+   python3 organize.py sort
    ```
 
-Le fichier `requete.txt` contient un jeton d'accès à ton compte. Git l'ignore (`.gitignore`). Ne le partage pas. Le jeton expire au bout d'environ une heure.
+7. After you sort songs by hand into the genre playlists:
+
+   ```sh
+   python3 organize.py learn
+   ```
+
+The file `request.txt` contains an access token for your account. Git ignores it (`.gitignore`). Do not share it. The token expires after approximately one hour.
 
 ## Configuration
 
-`configuration.json` contient :
+`configuration.json` contains these keys. The playlist names in the file are the names of the author's library. Change them to match your library.
 
-| Clé | Rôle |
+| Key | Purpose |
 |---|---|
-| `application_version` | Version du lecteur web envoyée dans l'en-tête `spotify-app-version`. |
-| `liked_songs_copy` | Nom de la copie des titres likés. |
-| `to_sort_playlist` | Nom de la playlist des titres sans genre. |
-| `seasons_folder` | Nom du dossier des playlists de saison. |
-| `season_name` | Modèle de nom des playlists de saison. `{year}` et `{quarter}` sont remplacés. |
-| `genres_folder` | Nom du dossier des playlists de genre. |
-| `minimum_tracks` | Nombre minimum de titres connus d'un artiste pour choisir un genre. |
-| `minimum_share` | Part minimum du genre principal d'un artiste, entre 0 et 1. |
-| `genres` | Correspondance entre une clé de genre et le nom de sa playlist. |
+| `application_version` | Web player version, sent in the `spotify-app-version` header. |
+| `liked_songs_copy` | Name of the liked songs copy playlist. |
+| `to_sort_playlist` | Name of the playlist for songs without a genre. |
+| `seasons_folder` | Name of the folder for season playlists. |
+| `season_name` | Name template for season playlists. The script replaces `{year}` and `{quarter}`. |
+| `genres_folder` | Name of the folder for genre playlists. |
+| `minimum_tracks` | Minimum number of known songs of an artist to select a genre. |
+| `minimum_share` | Minimum share of the main genre of an artist, from 0 to 1. |
+| `genres` | Map from a genre key to the name of its playlist. |
 
-## Limites
+## Limitations
 
-- Le script utilise l'API privée du lecteur web, pas l'API publique de Spotify. L'API publique applique une limite de débit très basse au jeton du lecteur web. L'API privée peut changer sans préavis.
-- Les requêtes `pathfinder` utilisent des empreintes de requêtes enregistrées (`sha256Hash`). Quand Spotify met à jour le lecteur web, une empreinte peut devenir invalide. Le script affiche alors une erreur. Copie la nouvelle empreinte depuis une requête du navigateur avec le même `operationName`, et remplace-la dans `ranger.py`.
-- Le genre dépend seulement de l'artiste principal. Un featuring ne change pas le genre.
-- La première version de `artistes.json` vient d'un classement titre par titre de la bibliothèque d'origine. Ce n'est pas la classification de Spotify.
+- The script uses the private API of the Spotify web player, not the public Spotify Web API. The public Web API applies a very low rate limit to the web player token. The private API can change without notice.
+- The `pathfinder` requests use persisted query hashes (`sha256Hash`). When Spotify updates the web player, a hash can become invalid and the script shows an error. Copy the new hash from a browser request with the same `operationName` and replace it in `organize.py`.
+- The genre depends only on the main artist. A featured artist does not change the genre.
+- The first version of `artists.json` comes from a song-by-song classification of the author's library. It is not the Spotify genre classification.
