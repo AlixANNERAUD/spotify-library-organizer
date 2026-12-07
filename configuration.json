@@ -1,0 +1,27 @@
+{
+ "application_version": "1.3.14.606.ga40084e7fa51",
+ "liked_songs_copy": "Titres likés",
+ "to_sort_playlist": "📥 À trier",
+ "seasons_folder": "📅 Saisons",
+ "season_name": "📅 {year} T{quarter}",
+ "genres_folder": "💿 Genres",
+ "minimum_tracks": 1,
+ "minimum_share": 0.8,
+ "genres": {
+  "rap_fr": "🎤 Rap FR",
+  "rap_us": "🧢 Rap US",
+  "pop_fr": "🥖 Pop & Variété FR",
+  "pop_intl": "🌍 Pop internationale",
+  "rock": "🎸 Rock",
+  "soul_funk_disco": "🎇 Soul, Funk & Disco",
+  "house": "🏠 House",
+  "electro": "⚡ Électro",
+  "dance_90_2000": "🤖 Dance 90-2000",
+  "techno_trance": "🔊 Techno, Trance & Rave",
+  "chill_electro": "💽 Chill électro",
+  "latino_reggae": "🌴 Latino & Reggae",
+  "asia_pop": "🎏 K-Pop & J-Pop",
+  "german": "🥨 Allemand",
+  "classical_jazz": "🎻 Classique & Jazz"
+ }
+}

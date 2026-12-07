@@ -1,0 +1,15 @@
+[tools]
+python = "3.13"
+uv = "latest"
+
+[tasks.trier]
+description = "Ranger les nouveaux titres likés"
+run = "uv run ranger.py trier"
+
+[tasks.simulation]
+description = "Afficher les changements sans les écrire"
+run = "uv run ranger.py trier --simulation"
+
+[tasks.apprendre]
+description = "Reconstruire artistes.json depuis les playlists de genre"
+run = "uv run ranger.py apprendre"
