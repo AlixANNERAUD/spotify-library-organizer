@@ -302,7 +302,7 @@ def command_sort(library, configuration, arguments):
         print(f"{name}: +{len(tracks)}")
         library.add(entry["uri"], tracks)
 
-    clean_to_sort(library, configuration)
+    clean_to_sort(library, configuration, artists_table)
     if arguments.simulation:
         print("Simulation: no change was written.")
 
@@ -316,15 +316,32 @@ def genre_tracks(library, configuration):
     return result
 
 
-def clean_to_sort(library, configuration):
-    """Remove from the to-sort playlist the tracks that are already in a genre playlist."""
+def clean_to_sort(library, configuration, artists_table):
+    """Empty the to-sort playlist as far as possible.
+
+    Remove the tracks that are already in a genre playlist. Move to their genre playlist
+    the tracks whose main artist now has a genre in artists.json, for example after you
+    add an artist by hand or run 'learn'.
+    """
     uri = library.playlist(configuration["to_sort_playlist"])
     if not uri or uri.startswith("spotify:playlist:simulation"):
         return
     sorted_tracks = {track["uri"] for _, tracks in genre_tracks(library, configuration).values() for track in tracks}
-    done = [track["uri"] for track in library.tracks(uri) if track["uri"] in sorted_tracks]
+    done, moves = [], {}
+    for track in library.tracks(uri):
+        if track["uri"] in sorted_tracks:
+            done.append(track["uri"])
+            continue
+        genre = genre_of(artists_table, configuration, track)
+        playlist = configuration["genres"].get(genre) if genre else None
+        if playlist and library.playlist(playlist):
+            moves.setdefault(playlist, []).append(track["uri"])
+            done.append(track["uri"])
+    for playlist, tracks in moves.items():
+        print(f"{configuration['to_sort_playlist']} -> {playlist}: {len(tracks)}")
+        library.add(library.playlist(playlist), tracks)
     if done:
-        print(f"{configuration['to_sort_playlist']}: -{len(done)} (already in a genre playlist)")
+        print(f"{configuration['to_sort_playlist']}: -{len(done)}")
         library.remove(uri, done)
 
 
