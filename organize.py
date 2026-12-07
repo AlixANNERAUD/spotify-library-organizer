@@ -62,8 +62,14 @@ class Client:
         ]
         if body is not None:
             command += ["--data-raw", json.dumps(body)]
-        output = subprocess.run(command, capture_output=True, check=True).stdout.decode("utf-8", "replace")
-        text, _, status = output.rpartition("\n")
+        # Spotify sometimes answers with a temporary server error (5xx) or a rate limit (429).
+        # Retry these up to 4 times, with a longer wait each time.
+        for attempt in range(5):
+            output = subprocess.run(command, capture_output=True, check=True).stdout.decode("utf-8", "replace")
+            text, _, status = output.rpartition("\n")
+            if status != "429" and not status.startswith("5"):
+                break
+            time.sleep(2 ** attempt)
         if status == "401":
             sys.exit("The token has expired. Copy a new request from the web player.")
         if status != "200":
