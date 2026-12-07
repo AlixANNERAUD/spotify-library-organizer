@@ -36,7 +36,7 @@
   "latino_reggae": 1
  },
  "6ix9ine": {
-  "rap_us": 1
+  "latino_reggae": 1
  },
  "7&Nine": {
   "chill_electro": 2
@@ -90,6 +90,9 @@
  "Aditazzz": {
   "electro": 1
  },
+ "Adriana": {
+  "latino_reggae": 1
+ },
  "Aerosmith": {
   "rock": 2
  },
@@ -133,7 +136,7 @@
   "rock": 3
  },
  "Alex Gaudino": {
-  "house": 1
+  "dance_90_2000": 1
  },
  "Alexandra Stan": {
   "electro": 3,
@@ -163,9 +166,6 @@
  "Allie X": {
   "pop_intl": 1
  },
- "Allister Brimble": {
-  "classical_jazz": 1
- },
  "Alok": {
   "house": 2,
   "electro": 1
@@ -177,7 +177,7 @@
   "electro": 1
  },
  "Alphaville": {
-  "rock": 1
+  "pop_intl": 1
  },
  "Alvaro": {
   "electro": 1
@@ -224,6 +224,9 @@
  "Aqua": {
   "dance_90_2000": 2
  },
+ "Aquabella": {
+  "dance_90_2000": 1
+ },
  "Arcade Fire": {
   "rock": 1
  },
@@ -250,11 +253,10 @@
   "rap_us": 1
  },
  "Armin van Buuren": {
-  "house": 2,
-  "electro": 1
+  "electro": 3
  },
  "Arnon": {
-  "house": 1
+  "pop_intl": 1
  },
  "AronChupa": {
   "electro": 1
@@ -273,13 +275,13 @@
  },
  "ATB": {
   "techno_trance": 2,
-  "house": 1
+  "electro": 1
  },
  "AtellaGali": {
   "house": 1
  },
  "Au Revoir Simone": {
-  "rock": 1
+  "pop_intl": 1
  },
  "augustte_": {
   "pop_intl": 1
@@ -290,9 +292,6 @@
  "Ava Max": {
   "pop_intl": 5,
   "electro": 1
- },
- "AVBE": {
-  "house": 1
  },
  "Avicii": {
   "electro": 27
@@ -328,7 +327,7 @@
   "latino_reggae": 1
  },
  "Bag Raiders": {
-  "house": 1
+  "electro": 1
  },
  "Baha Men": {
   "dance_90_2000": 1
@@ -336,20 +335,20 @@
  "Bakermat": {
   "house": 5
  },
+ "Balkan Beat Box": {
+  "electro": 1
+ },
  "Bambee": {
   "dance_90_2000": 1
  },
  "Bandolero": {
-  "latino_reggae": 1
+  "pop_fr": 1
  },
  "Banks": {
   "chill_electro": 1
  },
  "Barbara": {
   "pop_fr": 1
- },
- "Barenaked Ladies": {
-  "rock": 1
  },
  "BARON.E": {
   "rap_fr": 1
@@ -367,8 +366,7 @@
   "electro": 1
  },
  "Bastille": {
-  "pop_intl": 1,
-  "rock": 1
+  "pop_intl": 2
  },
  "Basto": {
   "electro": 3
@@ -423,12 +421,9 @@
   "rock": 2
  },
  "Big Ali": {
-  "house": 1
+  "pop_fr": 1
  },
  "Big Boi": {
-  "rap_us": 1
- },
- "Big Marvel": {
   "rap_us": 1
  },
  "Big Soul": {
@@ -436,9 +431,6 @@
  },
  "Bigflo & Oli": {
   "rap_fr": 2
- },
- "Bill Medley": {
-  "pop_intl": 1
  },
  "Bill Withers": {
   "soul_funk_disco": 1
@@ -559,9 +551,6 @@
  "Boys Town Gang": {
   "soul_funk_disco": 1
  },
- "Brady": {
-  "pop_intl": 1
- },
  "Breakbot Feat. Irfane": {
   "house": 1
  },
@@ -581,13 +570,13 @@
   "house": 1
  },
  "Bronski Beat": {
-  "soul_funk_disco": 1
+  "pop_intl": 1
  },
  "Bruno Mars": {
   "pop_intl": 5
  },
  "Bryan V": {
-  "electro": 2
+  "house": 2
  },
  "BTS": {
   "asia_pop": 15
@@ -634,9 +623,6 @@
  "Camila Cabello": {
   "pop_intl": 2
  },
- "Camille": {
-  "classical_jazz": 1
- },
  "Camélia Jordana": {
   "pop_fr": 1
  },
@@ -653,15 +639,12 @@
   "rock": 1
  },
  "Caravan Palace": {
-  "chill_electro": 1
+  "electro": 1
  },
  "Cardi B": {
   "rap_us": 2
  },
  "Carla": {
-  "pop_fr": 1
- },
- "Carlos": {
   "pop_fr": 1
  },
  "Carlprit": {
@@ -691,9 +674,6 @@
  "CAZZETTE": {
   "electro": 1
  },
- "Chad Fischer": {
-  "classical_jazz": 1
- },
  "Chaka Khan": {
   "soul_funk_disco": 1
  },
@@ -722,8 +702,8 @@
  "Chill Beats Music": {
   "chill_electro": 6
  },
- "China Anne McClain": {
-  "pop_intl": 1
+ "Chily": {
+  "house": 1
  },
  "Chris Brown": {
   "pop_intl": 4,
@@ -746,9 +726,6 @@
  },
  "Cid Rim": {
   "house": 1
- },
- "Ciné-Trio": {
-  "classical_jazz": 1
  },
  "Civara": {
   "house": 1
@@ -831,7 +808,7 @@
   "house": 1
  },
  "Coyote Jo Bastard": {
-  "rock": 1
+  "rap_fr": 1
  },
  "Craig David": {
   "pop_intl": 1
@@ -877,6 +854,9 @@
  "Daft Punk": {
   "electro": 22,
   "house": 1
+ },
+ "Daler Mehndi": {
+  "asia_pop": 1
  },
  "DALEXO": {
   "house": 1
@@ -924,7 +904,7 @@
   "latino_reggae": 1
  },
  "Dead Or Alive": {
-  "rock": 1
+  "pop_intl": 1
  },
  "Declain": {
   "house": 1
@@ -936,7 +916,7 @@
   "soul_funk_disco": 1
  },
  "Deluxe": {
-  "chill_electro": 1
+  "pop_intl": 1
  },
  "Denzal Park": {
   "electro": 1
@@ -978,6 +958,9 @@
   "german": 1
  },
  "Dieselle": {
+  "pop_fr": 1
+ },
+ "Digital Orchestra": {
   "pop_fr": 1
  },
  "Diiolme": {
@@ -1100,7 +1083,7 @@
   "rap_us": 1
  },
  "Dolly Parton": {
-  "rock": 3
+  "pop_intl": 3
  },
  "Don Diablo": {
   "electro": 5
@@ -1198,9 +1181,6 @@
  "Eagles": {
   "rock": 1
  },
- "Earl Hagen & His Orchestra": {
-  "classical_jazz": 1
- },
  "Earth, Wind & Fire": {
   "soul_funk_disco": 5
  },
@@ -1269,14 +1249,12 @@
  "Ellie Goulding": {
   "pop_intl": 2
  },
- "Elmer Bernstein": {
-  "classical_jazz": 1
- },
  "Else": {
-  "chill_electro": 1
+  "chill_electro": 2
  },
  "Elton John": {
-  "rock": 3,
+  "pop_intl": 2,
+  "rock": 1,
   "electro": 1
  },
  "Elvis Presley": {
@@ -1325,7 +1303,7 @@
   "rock": 1
  },
  "Eurythmics": {
-  "rock": 2
+  "pop_intl": 2
  },
  "Eva Simons": {
   "electro": 1
@@ -1403,10 +1381,10 @@
   "rock": 1
  },
  "Forbid": {
-  "rock": 1
+  "electro": 1
  },
  "Foster The People": {
-  "rock": 1
+  "pop_intl": 1
  },
  "France Gall": {
   "pop_fr": 4
@@ -1427,7 +1405,7 @@
   "house": 1
  },
  "Frederic Choppin´": {
-  "classical_jazz": 1
+  "chill_electro": 1
  },
  "French Affair": {
   "dance_90_2000": 1
@@ -1451,7 +1429,7 @@
   "electro": 3
  },
  "Gage": {
-  "techno_trance": 1
+  "electro": 1
  },
  "Gala": {
   "dance_90_2000": 2
@@ -1461,6 +1439,9 @@
  },
  "Gambi": {
   "rap_fr": 8
+ },
+ "Gambino": {
+  "rap_fr": 1
  },
  "Garage Girl": {
   "house": 1
@@ -1483,9 +1464,6 @@
  "Gazo": {
   "rap_fr": 5
  },
- "Geek Music": {
-  "classical_jazz": 2
- },
  "Gemp": {
   "chill_electro": 1
  },
@@ -1503,9 +1481,6 @@
  },
  "Georges Brassens": {
   "pop_fr": 4
- },
- "Georgine Brion": {
-  "pop_fr": 1
  },
  "Georgio": {
   "rap_fr": 1
@@ -1566,6 +1541,9 @@
  "Gnarls Barkley": {
   "pop_intl": 1
  },
+ "Goran Bregovic And His Wedding And Funeral Orchestra": {
+  "pop_intl": 1
+ },
  "Gorgon Breath": {
   "house": 1
  },
@@ -1594,7 +1572,7 @@
   "house": 1
  },
  "Grover Washington, Jr.": {
-  "classical_jazz": 1
+  "soul_funk_disco": 1
  },
  "Gryffin": {
   "electro": 1
@@ -1609,7 +1587,7 @@
   "rock": 1
  },
  "Guru Josh Project": {
-  "house": 1
+  "dance_90_2000": 1
  },
  "Gusttavo Lima": {
   "latino_reggae": 1
@@ -1621,7 +1599,7 @@
   "pop_intl": 3
  },
  "GXNXSIS": {
-  "electro": 1
+  "chill_electro": 1
  },
  "Gym Class Heroes": {
   "rap_us": 1
@@ -1633,10 +1611,7 @@
   "pop_intl": 1
  },
  "Handsome Dancer": {
-  "chill_electro": 1
- },
- "Hans Zimmer": {
-  "classical_jazz": 1
+  "pop_intl": 1
  },
  "Hardwell": {
   "electro": 1
@@ -1657,6 +1632,7 @@
   "house": 2
  },
  "Helmut Fritz": {
+  "pop_fr": 1,
   "electro": 1
  },
  "Henri PFR": {
@@ -1775,7 +1751,7 @@
   "soul_funk_disco": 2
  },
  "Imagine Dragons": {
-  "rock": 2
+  "pop_intl": 1
  },
  "Imanbek": {
   "electro": 1
@@ -1802,7 +1778,7 @@
   "pop_fr": 1
  },
  "Inova": {
-  "electro": 1
+  "house": 1
  },
  "invention_": {
   "chill_electro": 1
@@ -1942,7 +1918,7 @@
   "chill_electro": 1
  },
  "Joan Baez": {
-  "rock": 2
+  "pop_intl": 2
  },
  "Joan Jett & the Blackhearts": {
   "rock": 1
@@ -1959,9 +1935,6 @@
  "Joe Dassin": {
   "pop_fr": 2
  },
- "Joe Hisaishi": {
-  "classical_jazz": 1
- },
  "Joe Stone": {
   "house": 4
  },
@@ -1976,7 +1949,7 @@
   "rock": 1
  },
  "John Denver": {
-  "rock": 1
+  "pop_intl": 1
  },
  "John Gibbons": {
   "house": 2
@@ -1993,18 +1966,12 @@
  "John Skyfield": {
   "rock": 1
  },
- "John Travolta": {
-  "pop_intl": 2
- },
  "Johnny Hallyday": {
   "pop_fr": 3,
   "rock": 3
  },
  "Jok'air": {
   "rap_fr": 1
- },
- "Jon Lemmon": {
-  "pop_intl": 1
  },
  "Jonas Blue": {
   "house": 11
@@ -2013,8 +1980,8 @@
   "dance_90_2000": 2
  },
  "JOYCA": {
-  "pop_fr": 3,
-  "rap_fr": 2
+  "pop_fr": 2,
+  "rap_fr": 1
  },
  "Jubël": {
   "house": 2
@@ -2154,7 +2121,7 @@
   "rock": 1
  },
  "Kim Wilde": {
-  "rock": 1
+  "pop_intl": 1
  },
  "Kind Puppy": {
   "chill_electro": 3
@@ -2197,9 +2164,6 @@
  },
  "Kris Kross Amsterdam": {
   "house": 3
- },
- "Kris Law": {
-  "pop_fr": 1
  },
  "Kronan": {
   "house": 1
@@ -2374,9 +2338,6 @@
  "Lewis OfMan": {
   "house": 1
  },
- "Leïla Bekhti": {
-  "pop_fr": 1
- },
  "LG Pope": {
   "chill_electro": 1
  },
@@ -2406,7 +2367,7 @@
   "house": 1
  },
  "Little Big": {
-  "electro": 2
+  "electro": 3
  },
  "Little Mix": {
   "pop_intl": 2
@@ -2482,7 +2443,7 @@
   "rap_fr": 1
  },
  "Lucky Luke": {
-  "house": 1
+  "electro": 1
  },
  "Ludovico Einaudi": {
   "classical_jazz": 1
@@ -2506,7 +2467,7 @@
   "rap_fr": 1
  },
  "LVZ": {
-  "house": 1
+  "rap_fr": 1
  },
  "Lykke Li": {
   "house": 1
@@ -2581,6 +2542,9 @@
  },
  "Manau": {
   "rap_fr": 1
+ },
+ "Mani": {
+  "pop_intl": 1
  },
  "Manns": {
   "rap_fr": 1
@@ -2781,16 +2745,14 @@
   "house": 1
  },
  "Milky Chance": {
-  "chill_electro": 4
+  "pop_intl": 3,
+  "chill_electro": 1
  },
  "Mind Blowing Orchestra": {
-  "classical_jazz": 1
+  "chill_electro": 1
  },
  "Minelli": {
   "house": 1
- },
- "Miranda Cosgrove": {
-  "pop_intl": 1
  },
  "Mister V": {
   "rap_fr": 7
@@ -2841,10 +2803,7 @@
   "house": 3
  },
  "Mousse T.": {
-  "house": 1
- },
- "Moussier Tombola": {
-  "pop_fr": 1
+  "dance_90_2000": 1
  },
  "Mozart Opera Rock": {
   "pop_fr": 1
@@ -2988,8 +2947,7 @@
   "house": 2
  },
  "Niagara": {
-  "rock": 3,
-  "pop_fr": 1
+  "rock": 4
  },
  "Niall Horan": {
   "pop_intl": 1
@@ -3056,9 +3014,6 @@
  },
  "Noizu": {
   "house": 1
- },
- "nomico": {
-  "asia_pop": 1
  },
  "Nossa Nossa": {
   "latino_reggae": 1
@@ -3139,7 +3094,7 @@
   "house": 1
  },
  "Orchestral Manoeuvres In The Dark": {
-  "rock": 2
+  "pop_intl": 2
  },
  "Orelsan": {
   "rap_fr": 6
@@ -3230,7 +3185,7 @@
   "asia_pop": 1
  },
  "Peo Häggström": {
-  "electro": 2
+  "house": 2
  },
  "Pet Shop Boys": {
   "pop_intl": 2
@@ -3286,8 +3241,8 @@
   "rock": 8
  },
  "Pitbull": {
-  "rap_us": 21,
-  "pop_intl": 2,
+  "rap_us": 20,
+  "pop_intl": 3,
   "electro": 1
  },
  "Pixies": {
@@ -3328,9 +3283,6 @@
  },
  "Portugal. The Man": {
   "rock": 1
- },
- "Pow Wow": {
-  "pop_fr": 1
  },
  "Prince": {
   "soul_funk_disco": 1
@@ -3386,12 +3338,6 @@
  "Raleigh Ritchie": {
   "pop_intl": 2
  },
- "Randy Newman": {
-  "classical_jazz": 1
- },
- "Ravidson": {
-  "electro": 1
- },
  "Ray Charles": {
   "soul_funk_disco": 1
  },
@@ -3403,9 +3349,6 @@
  },
  "RAYE": {
   "pop_intl": 1
- },
- "Raymond Lefèvre": {
-  "classical_jazz": 1
  },
  "RdBeats": {
   "chill_electro": 1
@@ -3446,9 +3389,6 @@
  "RenBoz": {
   "chill_electro": 1
  },
- "Retro Remix Revue": {
-  "classical_jazz": 1
- },
  "Revolver": {
   "rock": 2
  },
@@ -3466,6 +3406,9 @@
  },
  "Rico Bernasconi": {
   "house": 1
+ },
+ "Ricoune": {
+  "pop_fr": 1
  },
  "Ridan": {
   "rap_fr": 1
@@ -3525,6 +3468,9 @@
  "Rose Laurens": {
   "pop_fr": 1
  },
+ "Rotfront": {
+  "pop_intl": 1
+ },
  "Roxaane": {
   "rap_fr": 1
  },
@@ -3553,13 +3499,13 @@
   "rap_us": 1
  },
  "RuPaul": {
-  "rock": 1
+  "pop_intl": 1
  },
  "Rupert Holmes": {
   "rock": 1
  },
  "Rvfv": {
-  "rap_us": 1
+  "latino_reggae": 1
  },
  "Ryan Arnold": {
   "house": 1
@@ -3688,7 +3634,7 @@
   "latino_reggae": 1
  },
  "Shaboozey": {
-  "rock": 1
+  "pop_intl": 1
  },
  "SHAED": {
   "pop_intl": 1
@@ -3707,7 +3653,10 @@
   "house": 5
  },
  "Shania Twain": {
-  "rock": 2
+  "pop_intl": 2
+ },
+ "Shantel": {
+  "electro": 1
  },
  "Shawn Mendes": {
   "pop_intl": 2,
@@ -3807,7 +3756,7 @@
   "house": 1
  },
  "Soft Cell": {
-  "rock": 1
+  "pop_intl": 1
  },
  "softy": {
   "chill_electro": 3
@@ -3915,7 +3864,7 @@
   "dance_90_2000": 1
  },
  "Sunstroke Project": {
-  "house": 2,
+  "pop_intl": 2,
   "dance_90_2000": 1
  },
  "Superbus": {
@@ -3959,8 +3908,7 @@
   "rap_us": 1
  },
  "Tacabro": {
-  "dance_90_2000": 1,
-  "latino_reggae": 1
+  "latino_reggae": 2
  },
  "Taio Cruz": {
   "pop_intl": 7
@@ -4067,14 +4015,8 @@
  "The Doors": {
   "rock": 7
  },
- "The Edwin Davids Jazz Band": {
-  "classical_jazz": 1
- },
  "The Edwin Hawkins Singers": {
   "soul_funk_disco": 1
- },
- "The Game Music Committee": {
-  "classical_jazz": 1
  },
  "The Gap Band": {
   "soul_funk_disco": 1
@@ -4103,6 +4045,9 @@
  "The New Jersey Connection": {
   "soul_funk_disco": 1
  },
+ "The Phantoms": {
+  "pop_intl": 1
+ },
  "The Pointer Sisters": {
   "soul_funk_disco": 1
  },
@@ -4118,9 +4063,6 @@
  "The Proclaimers": {
   "rock": 1
  },
- "The Rembrandts": {
-  "rock": 1
- },
  "The Score": {
   "pop_intl": 1
  },
@@ -4128,7 +4070,7 @@
   "pop_intl": 1
  },
  "The Shoes": {
-  "house": 1
+  "electro": 1
  },
  "The Sneekers": {
   "dance_90_2000": 1
@@ -4183,9 +4125,6 @@
  },
  "Thierry Von Der Warth": {
   "house": 1
- },
- "Thomas Newman": {
-  "classical_jazz": 1
  },
  "THRDL!FE": {
   "house": 1
@@ -4282,8 +4221,7 @@
   "rock": 1
  },
  "Train": {
-  "pop_intl": 1,
-  "rock": 1
+  "pop_intl": 2
  },
  "Trei Degete": {
   "electro": 1
@@ -4317,9 +4255,6 @@
  },
  "Twotrees": {
   "chill_electro": 2
- },
- "Tyler Glenn": {
-  "pop_intl": 1
  },
  "typo.s": {
   "house": 1
@@ -4366,9 +4301,6 @@
  "Vanessa Paradis": {
   "pop_fr": 2
  },
- "Vangelis": {
-  "classical_jazz": 1
- },
  "Vegedream": {
   "rap_fr": 4
  },
@@ -4380,9 +4312,6 @@
  },
  "Vicetone": {
   "electro": 3
- },
- "Victorious Cast": {
-  "pop_intl": 1
  },
  "Videoclub": {
   "pop_fr": 1
@@ -4405,9 +4334,6 @@
  "VIZE": {
   "house": 1
  },
- "Vladimir Cosma": {
-  "classical_jazz": 1
- },
  "VSNS": {
   "house": 1
  },
@@ -4422,6 +4348,9 @@
  },
  "Wallows": {
   "rock": 1
+ },
+ "We Are I.V": {
+  "rap_us": 1
  },
  "Wejdene": {
   "pop_fr": 1
@@ -4516,8 +4445,7 @@
   "rap_fr": 1
  },
  "Youv Dee": {
-  "rap_fr": 1,
-  "house": 1
+  "rap_fr": 2
  },
  "Yuksek": {
   "house": 2
