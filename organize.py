@@ -224,6 +224,23 @@ def liked_songs(client):
             return sorted(result, key=lambda track: track["added"])
 
 
+BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def release_year(client, uri):
+    """Return the release year of the album of a track, or None.
+
+    The library queries do not contain the release date, so this function reads the
+    track metadata endpoint. A compilation or a remaster gives the year of that album,
+    not the year of the original song.
+    """
+    number = 0
+    for character in uri.split(":")[-1]:
+        number = number * 62 + BASE62.index(character)
+    metadata = client.call("GET", f"https://spclient.wg.spotify.com/metadata/4/track/{number:032x}?market=from_token")
+    return ((metadata or {}).get("album", {}).get("date") or {}).get("year")
+
+
 def season_name(configuration, added):
     """Return the name of the season playlist for a song liked at the date 'added'.
 
@@ -241,17 +258,37 @@ def season_name(configuration, added):
     return names[season].format(year=year)
 
 
+def _dominant(counts, configuration):
+    genre, count = max(counts.items(), key=lambda pair: pair[1])
+    total = sum(counts.values())
+    if total < configuration["minimum_tracks"] or count / total < configuration["minimum_share"]:
+        return None
+    return genre
+
+
 def genre_of(artists_table, configuration, track):
-    """Return the genre of the main artist, or None if the artist is unknown or has several genres."""
+    """Return the genre of the main artist, or None if the artist is unknown or has several genres.
+
+    If no genre has enough of the artist's tracks, the counts of each genre in
+    'genre_fallbacks' are added to its parent genre and the test runs again. For example,
+    an artist with half 'house_tropical' and half 'house' tracks gives 'house'.
+    The result is then adjusted to the release year of the track with 'era_splits'.
+    """
     if not track["artists"]:
         return None
     counts = artists_table.get(track["artists"][0])
     if not counts:
         return None
-    genre, count = max(counts.items(), key=lambda pair: pair[1])
-    total = sum(counts.values())
-    if total < configuration["minimum_tracks"] or count / total < configuration["minimum_share"]:
-        return None
+    genre = _dominant(counts, configuration)
+    if genre is None:
+        merged = Counter()
+        for key, count in counts.items():
+            merged[configuration.get("genre_fallbacks", {}).get(key, key)] += count
+        genre = _dominant(merged, configuration)
+    year = track.get("release_year")
+    for base, split in configuration.get("era_splits", {}).items():
+        if genre in (base, split["genre"]) and year:
+            genre = split["genre"] if year < split["before_year"] else base
     return genre
 
 
@@ -277,6 +314,8 @@ def command_sort(library, configuration, arguments):
 
     to_sort = configuration["to_sort_playlist"]
     for track in new_tracks:
+        if configuration.get("era_splits"):
+            track["release_year"] = release_year(library.client, track["uri"])
         target(configuration["liked_songs_copy"], "")["tracks"].append(track["uri"])
         target(season_name(configuration, track["added"]), configuration["seasons_folder"])["tracks"].append(track["uri"])
         genre = genre_of(artists_table, configuration, track)

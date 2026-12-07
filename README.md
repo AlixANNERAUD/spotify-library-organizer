@@ -8,7 +8,7 @@ The `sort` command does these steps for each liked song that is not yet in the l
 
 1. It adds the song to the liked songs copy (`liked_songs_copy`). This playlist is a copy of the liked songs. It lets you download the liked songs on a device that cannot download the real liked songs, such as an Apple Watch. It is also the memory of the script: a song in this copy is already processed.
 2. It adds the song to the playlist of its season, for example `🍂 Automne 2026` for September to November 2026. Seasons are meteorological: winter is December to February, spring is March to May, summer is June to August and autumn is September to November. December belongs to the winter that continues in the next year, for example `❄️ Hiver 2026-27`. If this playlist does not exist, the script creates it at the top of the seasons folder (`seasons_folder`).
-3. It looks up the genre of the main artist in `artists.json`. If it finds a genre, it adds the song to the playlist of this genre. If not, it adds the song to the to-sort playlist (`to_sort_playlist`).
+3. It looks up the genre of the main artist in `artists.json`. For a genre in `era_splits`, it reads the release year of the album and selects the playlist for that era. A compilation or a remaster gives the year of that album, not the year of the original song. If it finds a genre, it adds the song to the playlist of this genre. If not, it adds the song to the to-sort playlist (`to_sort_playlist`).
 4. For each artist of the song, it adds the song to the artist playlist (`artist_playlist_name`), if this playlist exists. The script does not create artist playlists. Create one by hand when you want to follow an artist, and the script fills it from then on.
 5. It removes from the to-sort playlist the songs that are already in a genre playlist. It also moves a song from the to-sort playlist to its genre playlist when the main artist now has a genre in `artists.json`. To sort an unknown artist, add it to `artists.json` by hand, for example `"Ravidson": {"latino_reggae": 1}`.
 
@@ -66,6 +66,8 @@ The file `request.txt` contains an access token for your account. Git ignores it
 | `minimum_tracks` | Minimum number of known songs of an artist to select a genre. |
 | `minimum_share` | Minimum share of the main genre of an artist, from 0 to 1. |
 | `genres` | Map from a genre key to the name of its playlist. |
+| `genre_fallbacks` | Map from a sub-genre key to its parent genre key. If an artist has no dominant genre, the script adds the sub-genre counts to the parent genre and tries again. Example: an artist with tropical and club house tracks goes to the club house playlist. |
+| `era_splits` | Split of a genre by release year. A song of genre `pop_intl` released before `before_year` goes to the genre in `genre`, and the reverse. |
 
 ## Limitations
 

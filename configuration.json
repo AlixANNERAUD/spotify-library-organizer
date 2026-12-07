@@ -19,9 +19,11 @@
   "rap_us": "🧢 Rap US",
   "pop_fr": "🥖 Pop & Variété FR",
   "pop_intl": "🌍 Pop internationale",
+  "pop_intl_retro": "📻 Pop rétro",
   "rock": "🎸 Rock",
   "soul_funk_disco": "🎇 Soul, Funk & Disco",
   "house": "🏠 House",
+  "house_tropical": "🌴 House tropicale & chill",
   "electro": "⚡ Électro",
   "dance_90_2000": "🤖 Dance 90-2000",
   "techno_trance": "🔊 Techno, Trance & Rave",
@@ -30,5 +32,15 @@
   "asia_pop": "🎏 K-Pop & J-Pop",
   "german": "🥨 Allemand",
   "classical_jazz": "🎻 Classique & Jazz"
+ },
+ "genre_fallbacks": {
+  "house_tropical": "house",
+  "pop_intl_retro": "pop_intl"
+ },
+ "era_splits": {
+  "pop_intl": {
+   "before_year": 2000,
+   "genre": "pop_intl_retro"
+  }
  }
 }
